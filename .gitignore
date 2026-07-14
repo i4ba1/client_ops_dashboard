@@ -1,0 +1,155 @@
+# =============================================================================
+# Dependencies
+# =============================================================================
+node_modules/
+**/node_modules/
+.pnp/
+.pnp.js
+
+# =============================================================================
+# Build output
+# =============================================================================
+dist/
+build/
+out/
+.next/
+.turbo/
+.swc/
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# =============================================================================
+# Environment files (NEVER commit real secrets)
+# Per PRD §14.1 we have three environments (DEV / UAT / PROD); each gets its
+# own .env file. The .example files are safe to commit and are the templates.
+# =============================================================================
+.env
+.env.*
+!.env.example
+.envrc
+apps/backend/.env
+apps/backend/.env.*
+!apps/backend/.env.example
+apps/frontend/.env
+apps/frontend/.env.*
+!apps/frontend/.env.example
+
+# =============================================================================
+# PASETO signing keys (NEVER commit — generate per environment)
+# Per PRD §19: rotation runbook = new keypair, deploy, old key can still
+# verify for one token lifetime, then drop.
+# =============================================================================
+**/keys/
+**/paseto/
+*.pem
+*.key
+*.pub
+apps/backend/secrets/
+
+# =============================================================================
+# File uploads (local-disk storage for v1; per PRD §5.7 §7 §8.7)
+# Stored outside the container; the backend's UPLOAD_DIR env var controls path.
+# =============================================================================
+uploads/
+apps/backend/uploads/
+apps/frontend/public/uploads/
+**/uploads/
+
+# =============================================================================
+# Prisma
+# =============================================================================
+# Generated client is in node_modules/.prisma — already ignored.
+# SQLite dev DB (only used if DATABASE_URL points at a file — n/a in v1)
+apps/backend/prisma/dev.db
+apps/backend/prisma/dev.db-journal
+# Migrations are committed (per PRD §14.2) — do NOT ignore.
+
+# =============================================================================
+# Logs
+# =============================================================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+
+# =============================================================================
+# OS
+# =============================================================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =============================================================================
+# Editors / IDEs
+# =============================================================================
+.vscode/
+.vscode-test/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# =============================================================================
+# Test artefacts
+# =============================================================================
+coverage/
+**/coverage/
+.nyc_output/
+junit.xml
+**/junit.xml
+
+# Playwright
+apps/frontend/playwright-report/
+apps/frontend/test-results/
+apps/frontend/blob-report/
+apps/frontend/playwright/.cache/
+apps/frontend/playwright/.last-run.json
+
+# Jest
+apps/backend/test/jest-e2e.json
+apps/backend/coverage/
+
+# =============================================================================
+# Next.js specific
+# =============================================================================
+.next/
+out/
+# next-env.d.ts is required by Next.js to be tracked — do NOT ignore it.
+next.config.js.bak
+.vercel
+
+# =============================================================================
+# TypeScript build info
+# =============================================================================
+*.tsbuildinfo
+.tsbuildinfo
+
+# =============================================================================
+# Misc / caches
+# =============================================================================
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.npm/
+.yarn-integrity
+.tmp/
+.temp/
+
+# =============================================================================
+# Local-only data dirs (outside the repo, but defensive)
+# =============================================================================
+.env.local
+*.local
+
+# =============================================================================
+# Docker / compose artefacts
+# =============================================================================
+*.pid
+*.seed
+*.pid.lock

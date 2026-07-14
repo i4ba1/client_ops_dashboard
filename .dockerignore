@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.github
+**/dist
+**/build
+**/coverage
+**/.next
+**/node_modules
+**/*.md
+**/.env*
+!**/.env.example
+apps/backend/prisma/migrations
+apps/backend/scripts
+apps/backend/test

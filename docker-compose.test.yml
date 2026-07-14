@@ -1,0 +1,32 @@
+# Ephemeral test stack used by `make be-test-e2e` and CI integration-test job.
+# Separate from docker-compose.yml to keep dev data intact.
+services:
+  postgres-test:
+    image: postgres:16-alpine
+    container_name: client-ops-postgres-test
+    environment:
+      POSTGRES_USER: client_ops
+      POSTGRES_PASSWORD: client_ops
+      POSTGRES_DB: client_ops_test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U client_ops"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  mongo-test:
+    image: mongo:7
+    container_name: client-ops-mongo-test
+    ports:
+      - "27018:27017"
+    tmpfs:
+      - /data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 2s
+      timeout: 2s
+      retries: 10

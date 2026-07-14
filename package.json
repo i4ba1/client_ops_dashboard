@@ -1,0 +1,44 @@
+{
+  "name": "client-ops-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal CRM & project management tool for BPO/digital agency use. Monorepo: NestJS + Next.js + Postgres + MongoDB + PASETO.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "stack:up": "docker compose up -d postgres mongo && docker compose run --rm backend npx prisma migrate deploy && docker compose run --rm backend npm run seed",
+    "stack:down": "docker compose down -v",
+    "stack:logs": "docker compose logs -f --tail=100",
+    "be:dev": "npm --workspace apps/backend run start:dev",
+    "be:build": "npm --workspace apps/backend run build",
+    "be:start": "npm --workspace apps/backend run start:prod",
+    "be:lint": "npm --workspace apps/backend run lint",
+    "be:test": "npm --workspace apps/backend run test",
+    "be:test:cov": "npm --workspace apps/backend run test:cov",
+    "be:test:e2e": "npm --workspace apps/backend run test:e2e",
+    "be:prisma:generate": "npm --workspace apps/backend run prisma:generate",
+    "be:prisma:migrate": "npm --workspace apps/backend run prisma:migrate:dev",
+    "be:prisma:deploy": "npm --workspace apps/backend run prisma:migrate:deploy",
+    "be:prisma:studio": "npm --workspace apps/backend run prisma:studio",
+    "be:keys:generate": "npm --workspace apps/backend run keys:generate",
+    "be:seed": "npm --workspace apps/backend run prisma:seed",
+    "fe:dev": "npm --workspace apps/frontend run dev",
+    "fe:build": "npm --workspace apps/frontend run build",
+    "fe:start": "npm --workspace apps/frontend run start",
+    "fe:lint": "npm --workspace apps/frontend run lint",
+    "fe:test": "npm --workspace apps/frontend run test",
+    "fe:e2e": "npm --workspace apps/frontend run e2e",
+    "shared:build": "npm --workspace packages/shared-types run build",
+    "lint": "npm run be:lint && npm run fe:lint",
+    "typecheck": "npm --workspace apps/backend run typecheck && npm --workspace apps/frontend run typecheck",
+    "test": "npm run be:test && npm run fe:test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}
